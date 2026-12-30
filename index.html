@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mama's Mandazi</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #fff8ec;
+            color: #3b2a14;
+            max-width: 420px;
+            margin: auto;
+            padding: 16px;
+        }
+
+        h1 {
+            background: #b85c00;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        ul {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            background: rgb(240, 151, 151);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Mama's Mandazi</h1>
+    <p> Fresh every morning.</p>
+
+    <h2>Prices</h2>
+    <u1>
+        <li>1 mandazi: Ksh 10</li>
+        <li>6 mandazi: Ksh 55</li>
+        <li>12 mandazi: Ksh 100</li>
+    </u1>
+
+    <h2>Order</h2>
+    <p>Visit our stall from 6am to 10am.</p>
+
+    <h3>About us</h3>
+    <p>Best for your tea.</p>
+    <h2>Work out your order</h2>
+    <select id="pack">
+        <option value="10">1 mandazi - Ksh 10</option>
+        <option value="55">6 mandazi - Ksh 55</option>
+        <option value="100">12 mandazi - Ksh 100</option>
+    </select>
+    <input id="qty" type="number" value="1" min="1" step="1">
+    <button onclick="calculate()">Calculate</button>
+    <p id="result"></p>
+
+    <script>
+        function calculate() {
+            const price = Number(document.getElementById("pack").value);
+            const qty = Number(document.getElementById("qty").value);
+            const result = document.getElementById("result");
+
+            if (!Number.isInteger(qty) || qty < 1) {
+                result.textContent = "Entera whole number, 1 or more";
+                return;
+            }
+
+            let total = price * qty;
+
+            if (total < 100) {
+                total = total + 20;
+            }
+
+            result.textContent = "Total: Ksh " + total;
+        }
+    </script>
+</body>
+<html>
